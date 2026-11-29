@@ -95,34 +95,6 @@ if (motion.matches && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js-reveal');
 }
 
-const showcase = document.querySelector('.project-showcase');
-const showcaseStage = showcase?.querySelector('.project-showcase-stage');
-const showcaseCards = showcaseStage ? [...showcaseStage.children] : [];
-if (showcaseCards.map(card => card.id).join(' ') === 'noir-detailing club-barber altair') {
-  function showProject(card) {
-    if (getComputedStyle(showcaseStage).position !== 'sticky') return;
-    const stop = parseFloat(getComputedStyle(card).getPropertyValue('--showcase-stop'));
-    if (!Number.isFinite(stop)) return;
-    const top = scrollY + showcase.getBoundingClientRect().top;
-    const distance = showcase.clientHeight - showcaseStage.offsetHeight;
-    scrollTo({ top: top + distance * stop, behavior: 'instant' });
-  }
-
-  function showLinkedProject() {
-    const card = showcaseCards.find(project => `#${project.id}` === location.hash);
-    if (card) showProject(card);
-  }
-
-  showcase.addEventListener('focusin', event => {
-    const link = event.target.closest('.work-frame a:focus-visible');
-    if (link) showProject(link.closest('.work-card'));
-  });
-  window.addEventListener('hashchange', showLinkedProject);
-  window.addEventListener('pageshow', showLinkedProject);
-  showcase.dataset.ready = '';
-  showLinkedProject();
-}
-
 function projectSlug(url) {
   if (!url) return '';
   return new URL(url).pathname.match(/\/projects\/([a-z0-9-]+)\/?$/)?.[1] ?? '';
@@ -199,11 +171,58 @@ if (live) {
     }
     if (container.firstChild) return;
     const frame = document.createElement('iframe');
-    frame.title = `Интерактивный просмотр — ${live.dataset.siteName}`;
+    frame.title = live.dataset.frameTitle;
     frame.referrerPolicy = 'no-referrer';
     const source = new URL(live.dataset.src, location.href);
     frame.setAttribute('sandbox', source.origin === location.origin ? 'allow-scripts' : 'allow-scripts allow-same-origin');
     frame.src = source.href;
     container.append(frame);
+  });
+}
+
+const recommended = document.querySelector('.rate-featured');
+if (recommended && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    recommended.classList.toggle('rim-visible', entry.isIntersecting);
+  }, { threshold: .2 });
+  observer.observe(recommended);
+}
+
+const comparison = document.querySelector('.rate-compare');
+if (comparison && Element.prototype.animate) {
+  const body = comparison.querySelector('.compare-body');
+  const rows = [...body.querySelectorAll('tr')];
+  let closing = [];
+  function resetClose() {
+    for (const animation of closing) animation.cancel();
+    closing = [];
+  }
+  comparison.querySelector('summary').addEventListener('click', event => {
+    if (!comparison.open || !motion.matches) return;
+    event.preventDefault();
+    if (closing.length) {
+      resetClose();
+      return;
+    }
+    for (const [index, row] of rows.entries()) {
+      const opacity = getComputedStyle(row).opacity;
+      closing.push(row.animate([{ opacity }, { opacity: 0 }], {
+        duration: 145, delay: (rows.length - index - 1) * 22, fill: 'forwards',
+      }));
+    }
+    const height = body.getBoundingClientRect().height;
+    const fold = body.animate([{ height: height + 'px' }, { height: '0px' }],
+      { delay: 125, duration: 220, easing: 'ease-in-out', fill: 'forwards' });
+    closing.push(fold);
+    fold.onfinish = () => {
+      comparison.open = false;
+      resetClose();
+    };
+  });
+  motion.addEventListener('change', () => {
+    if (closing.length) {
+      comparison.open = false;
+      resetClose();
+    }
   });
 }

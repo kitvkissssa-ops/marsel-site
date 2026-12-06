@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#09090B">
+    <meta name="theme-color" content="#0B0B0D">
     <meta name="color-scheme" content="dark">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C82B44'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B0D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C82B44'/%3E%3C/svg%3E">
     <title>MARSEL STUDIO — Продающие сайты, которые приносят заявки из рекламы</title>
     <meta name="description" content="Создаю продающие сайты с дорогим дизайном и продуманной структурой, чтобы обращения шли с первого дня запуска трафика.">
 
@@ -54,9 +54,9 @@
            MARSEL STUDIO — Дизайн-система и критический CSS
            ===================================================================== */
         :root {
-            --bg-main: #09090B;
-            --bg-section-alt: #0C0C10;
-            --bg-footer: #070709;
+            --bg-main: #0B0B0D;
+            --bg-section-alt: #0E0E12;
+            --bg-footer: #08080A;
             --border-subtle: rgba(255, 255, 255, 0.08);
             --wine: #8B1E2F;
             --wine-bright: #C82B44;
@@ -177,11 +177,11 @@
             pointer-events: none;
         }
         .floating-nav {
-            background: rgba(14, 14, 18, 0.76);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
+            background: rgba(16, 16, 20, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
             pointer-events: auto;
         }
         .nav-bar-inner {
@@ -369,20 +369,18 @@
             pointer-events: none;
         }
         .hero-orb-1 {
-            top: 8%;
-            right: 8%;
-            width: 34rem;
-            height: 34rem;
-            background: radial-gradient(circle, rgba(168, 28, 52, 0.34) 0%, rgba(139, 30, 47, 0.12) 48%, transparent 72%);
-            filter: blur(70px);
+            top: 4%;
+            right: 4%;
+            width: 36rem;
+            height: 36rem;
+            background: radial-gradient(circle, rgba(176, 38, 60, 0.22) 0%, rgba(139, 30, 47, 0.08) 42%, transparent 70%);
         }
         .hero-orb-2 {
             bottom: -4rem;
             left: -6rem;
-            width: 24rem;
-            height: 24rem;
-            background: rgba(200, 43, 68, 0.12);
-            filter: blur(120px);
+            width: 26rem;
+            height: 26rem;
+            background: radial-gradient(circle, rgba(176, 38, 60, 0.14) 0%, transparent 68%);
         }
         .hero-grid {
             position: relative;
@@ -404,10 +402,8 @@
             gap: 0.625rem;
             padding: 0.375rem 0.95rem;
             border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(20, 20, 24, 0.92);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
             font-size: 0.75rem;
             color: #E5E7EB;
         }
@@ -455,7 +451,7 @@
         }
         .hero-trust-star { color: var(--wine-bright); }
 
-        /* Сцена со статуей справа (вертикальный центр, рубиновое свечение и мягкое растворение) */
+        /* Сцена со статуей справа: чистый прозрачный фон без drop-shadow и blur-артефактов */
         .statue-stage {
             position: relative;
             display: flex;
@@ -464,39 +460,30 @@
             perspective: 1100px;
             isolation: isolate;
             padding-block: 0.25rem;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
         }
         .statue-aura {
             position: absolute;
-            width: clamp(250px, 70vw, 540px);
-            height: clamp(250px, 70vw, 540px);
+            width: clamp(280px, 78vw, 560px);
+            height: clamp(280px, 78vw, 560px);
             border-radius: 9999px;
-            background: radial-gradient(
-                circle at 54% 46%,
-                rgba(176, 38, 60, 0.38) 0%,
-                rgba(176, 38, 60, 0.26) 36%,
-                rgba(110, 20, 36, 0.1) 62%,
-                transparent 78%
-            );
-            filter: blur(44px);
+            background: radial-gradient(circle, rgba(176, 38, 60, 0.28) 0%, transparent 68%);
             z-index: 0;
             pointer-events: none;
-            will-change: transform;
         }
-        .statue-ring {
-            position: absolute;
-            width: clamp(220px, 62vw, 450px);
-            height: clamp(220px, 62vw, 450px);
-            border-radius: 9999px;
-            border: 1px solid rgba(176, 38, 60, 0.22);
-            box-shadow: inset 0 0 70px rgba(176, 38, 60, 0.16);
-            z-index: 1;
-            pointer-events: none;
+        .statue-tilt,
+        .statue-float,
+        .statue-stage picture {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
         }
         .statue-tilt {
             position: relative;
             z-index: 2;
             transform-style: preserve-3d;
-            will-change: transform;
             transition: transform 0.22s ease-out;
         }
         .statue-float {
@@ -512,9 +499,12 @@
             height: clamp(220px, 31svh, 285px);
             max-width: 100%;
             object-fit: contain;
-            mask-image: linear-gradient(to bottom, black 75%, transparent 98%);
-            -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 98%);
-            filter: contrast(1.06) drop-shadow(0 30px 60px rgba(0, 0, 0, 0.85));
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            filter: none !important;
+            mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
+            -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 98%);
             pointer-events: none;
         }
 
@@ -782,9 +772,7 @@
             font-size: 0.6875rem;
             font-weight: 500;
             color: #FECDD3;
-            background: rgba(11, 11, 14, 0.84);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: rgba(14, 14, 18, 0.92);
             padding: 0.3rem 0.75rem;
             border-radius: 9999px;
             border: 1px solid rgba(200, 43, 68, 0.42);
@@ -989,12 +977,10 @@
            ===================================================================== */
         .constructor-card {
             border-radius: 2rem;
-            background: rgba(19, 19, 24, 0.92);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
+            background: rgba(20, 20, 24, 0.94);
             border: 1px solid rgba(255, 255, 255, 0.12);
             padding: 1.5rem;
-            box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.85);
         }
         .chips-wrap {
             display: flex;
@@ -1078,9 +1064,9 @@
             align-items: center;
             justify-content: center;
             padding: 1rem;
-            background: rgba(0, 0, 0, 0.84);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(7, 7, 10, 0.9);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
         }
         .case-modal-overlay.is-open { display: flex !important; }
         .case-modal-dialog {
@@ -1227,6 +1213,26 @@
             .constructor-card { padding: 3rem; }
         }
 
+        /* Отключаем тяжёлый шум, blur и ресурсоёмкие градиенты на мобильных/тач-экранах для плавных 60 FPS */
+        @media (max-width: 899px), (hover: none), (pointer: coarse) {
+            .noise-overlay { display: none !important; }
+            .spotlight-card::before { display: none !important; }
+            .border-beam-wrapper {
+                animation: none !important;
+                background: linear-gradient(135deg, rgba(200, 43, 68, 0.8) 0%, rgba(139, 30, 47, 0.35) 55%, rgba(255, 138, 158, 0.65) 100%);
+                box-shadow: 0 18px 44px -15px rgba(139, 30, 47, 0.42);
+            }
+            .floating-nav {
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+            }
+            .case-modal-overlay {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: rgba(7, 7, 10, 0.92);
+            }
+        }
+
         /* Уважение reduced-motion */
         @media (prefers-reduced-motion: reduce) {
             .pulse-dot-ping,
@@ -1358,10 +1364,9 @@
                         </div>
                     </div>
 
-                    <!-- Правая колонка: Античная статуя с винным свечением, левитацией и 3D-параллаксом -->
+                    <!-- Правая колонка: Античная статуя с чистым винным радиальным свечением и левитацией -->
                     <div class="hero-stagger statue-stage" id="statueStage">
                         <div class="statue-aura" id="statueAura" aria-hidden="true"></div>
-                        <div class="statue-ring" aria-hidden="true"></div>
                         <div class="statue-tilt" id="statueTilt">
                             <div class="statue-float">
                                 <picture>
@@ -1487,7 +1492,7 @@
 
         <!-- ==================== 4. ЧИСТЫЕ ТАРИФЫ ТОЛЬКО НА САЙТЫ ==================== -->
         <section id="pricing" class="page-section section-alt">
-            <div class="glow-orb" style="top:50%;left:50%;transform:translate(-50%,-50%);width:32rem;height:32rem;background:rgba(139,30,47,0.2);filter:blur(140px);" aria-hidden="true"></div>
+            <div class="glow-orb" style="top:50%;left:50%;transform:translate(-50%,-50%);width:38rem;height:38rem;background:radial-gradient(circle, rgba(176,38,60,0.18) 0%, transparent 68%);" aria-hidden="true"></div>
 
             <div class="site-container" style="position:relative;z-index:10;">
                 <div class="section-header-row gsap-reveal">
@@ -1719,8 +1724,8 @@
 
         <!-- ==================== 7. КОНСТРУКТОР СООБЩЕНИЯ В TELEGRAM ==================== -->
         <section id="constructor" class="page-section section-top-border" style="overflow:hidden;">
-            <div class="ambient-bg bg-grid-pattern" style="opacity:0.6;" aria-hidden="true"></div>
-            <div class="glow-orb" style="bottom:0;left:50%;transform:translateX(-50%);width:40rem;height:20rem;background:rgba(139,30,47,0.25);filter:blur(130px);" aria-hidden="true"></div>
+            <div class="ambient-bg bg-grid-pattern" style="opacity:0.55;" aria-hidden="true"></div>
+            <div class="glow-orb" style="bottom:-4rem;left:50%;transform:translateX(-50%);width:42rem;height:24rem;background:radial-gradient(circle, rgba(176,38,60,0.22) 0%, transparent 68%);" aria-hidden="true"></div>
 
             <div class="constructor-container" style="position:relative;z-index:10;">
                 <div class="gsap-reveal constructor-card">
@@ -1820,7 +1825,12 @@
     <script>
         const TG_USERNAME = 'mars_codex';
         const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const IS_TOUCH_OR_MOBILE =
+            window.innerWidth < 900 ||
+            'ontouchstart' in window ||
+            navigator.maxTouchPoints > 0 ||
+            window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        const FINE_POINTER = !IS_TOUCH_OR_MOBILE && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
         let lenisInstance = null;
 
@@ -1934,13 +1944,12 @@
         window.addEventListener('DOMContentLoaded', () => {
             initSlidingNavPill();
 
-            // Lenis плавный скролл
-            if (!REDUCED_MOTION && typeof Lenis !== 'undefined') {
+            // Lenis плавный скролл — строго только на десктопе (на мобильных и тач оставляем нативный 60 FPS скролл)
+            if (!REDUCED_MOTION && !IS_TOUCH_OR_MOBILE && typeof Lenis !== 'undefined') {
                 lenisInstance = new Lenis({
                     duration: 1.15,
                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                    smoothWheel: true,
-                    touchMultiplier: 1.4
+                    smoothWheel: true
                 });
 
                 if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
@@ -1975,37 +1984,41 @@
                 });
             });
 
-            // GSAP Blur-Fade анимации
+            // GSAP анимации: на мобильных строго GPU-ускоренные opacity + translate3d (без filter: blur)
             if (!REDUCED_MOTION && typeof gsap !== 'undefined') {
                 if (typeof ScrollTrigger !== 'undefined') {
                     gsap.registerPlugin(ScrollTrigger);
                 }
 
-                gsap.from('.hero-stagger', {
-                    y: 26,
-                    opacity: 0,
-                    filter: 'blur(8px)',
-                    duration: 0.9,
-                    stagger: 0.09,
-                    ease: 'power3.out',
-                    clearProps: 'filter,transform'
-                });
+                const heroFrom = IS_TOUCH_OR_MOBILE
+                    ? { y: 20, opacity: 0, force3D: true, duration: 0.65, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity,willChange' }
+                    : { y: 26, opacity: 0, filter: 'blur(8px)', force3D: true, duration: 0.9, stagger: 0.09, ease: 'power3.out', clearProps: 'filter,transform,willChange' };
+
+                gsap.from('.hero-stagger', heroFrom);
 
                 if (typeof ScrollTrigger !== 'undefined') {
                     gsap.utils.toArray('.gsap-reveal').forEach((el) => {
-                        gsap.from(el, {
-                            scrollTrigger: {
-                                trigger: el,
-                                start: 'top 86%',
-                                once: true
-                            },
-                            y: 28,
-                            opacity: 0,
-                            filter: 'blur(6px)',
-                            duration: 0.85,
-                            ease: 'power3.out',
-                            clearProps: 'filter,transform'
-                        });
+                        const revealFrom = IS_TOUCH_OR_MOBILE
+                            ? {
+                                scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+                                y: 20,
+                                opacity: 0,
+                                force3D: true,
+                                duration: 0.6,
+                                ease: 'power3.out',
+                                clearProps: 'transform,opacity,willChange'
+                            }
+                            : {
+                                scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+                                y: 28,
+                                opacity: 0,
+                                filter: 'blur(6px)',
+                                force3D: true,
+                                duration: 0.85,
+                                ease: 'power3.out',
+                                clearProps: 'filter,transform,willChange'
+                            };
+                        gsap.from(el, revealFrom);
                     });
 
                     const cardGroups = document.querySelectorAll('#cases .grid-3, #pricing .grid-3, #automation .grid-3, #automation .grid-2, #process .grid-3');
@@ -2015,15 +2028,16 @@
                             gsap.from(cards, {
                                 scrollTrigger: {
                                     trigger: group,
-                                    start: 'top 85%',
+                                    start: IS_TOUCH_OR_MOBILE ? 'top 90%' : 'top 85%',
                                     once: true
                                 },
-                                y: 30,
+                                y: IS_TOUCH_OR_MOBILE ? 20 : 30,
                                 opacity: 0,
-                                duration: 0.75,
-                                stagger: 0.11,
+                                force3D: true,
+                                duration: IS_TOUCH_OR_MOBILE ? 0.55 : 0.75,
+                                stagger: IS_TOUCH_OR_MOBILE ? 0.07 : 0.11,
                                 ease: 'power3.out',
-                                clearProps: 'transform'
+                                clearProps: 'transform,opacity,willChange'
                             });
                         }
                     });

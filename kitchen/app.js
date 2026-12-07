@@ -3,10 +3,11 @@ const c = window.client;
 
 function resolveBrandName(defaultBrand) {
   try {
-    const params = new URLSearchParams(window.location.search);
+    const search = window.location.search || (window.location.hash.includes('?') ? window.location.hash.slice(window.location.hash.indexOf('?')) : '');
+    const params = new URLSearchParams(search);
     let raw = params.get('brand');
     if (!raw) {
-      const m = window.location.search.match(/(?:^|[?&])brand=([^&]*)/);
+      const m = search.match(/(?:^|[?&])brand=([^&#]*)/);
       if (m) raw = decodeURIComponent(m[1].replace(/\+/g, ' '));
     } else {
       try { raw = decodeURIComponent(raw); } catch (e) {}
@@ -22,11 +23,28 @@ const defaultBrand = c.brand || 'Ателье кухонь';
 const activeBrand = resolveBrandName(defaultBrand);
 const replaceBrand = text => String(text || '').replaceAll('Ателье кухонь', activeBrand);
 
+function applyDynamicBrand() {
+  document.title = activeBrand + ' — Кухни на заказ';
+  document.querySelectorAll('[data-brand]').forEach(el => { el.textContent = activeBrand; });
+  const aboutTitle = get('aboutTitle');
+  if (aboutTitle) aboutTitle.textContent = replaceBrand(c.aboutTitle || ('О студии «' + defaultBrand + '»'));
+  const aboutEl = get('about');
+  if (aboutEl) aboutEl.textContent = replaceBrand(c.about);
+
+  if (activeBrand !== 'Ателье кухонь' && document.body) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.includes('Ателье кухонь')) {
+        node.nodeValue = node.nodeValue.replaceAll('Ателье кухонь', activeBrand);
+      }
+    }
+  }
+}
+
 document.documentElement.style.setProperty('--accent', c.accent);
-document.title = activeBrand + ' — Кухни на заказ';
-document.querySelectorAll('[data-brand]').forEach(el => el.textContent = activeBrand);
-get('aboutTitle').textContent = replaceBrand(c.aboutTitle || ('О студии «' + defaultBrand + '»'));
-get('about').textContent = replaceBrand(c.about);
+applyDynamicBrand();
+document.addEventListener('DOMContentLoaded', applyDynamicBrand);
 
 const svg = get('interior');
 const defs = svg.querySelector('defs');
@@ -80,8 +98,9 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const labels=[activeBrand,'01 / Фасады','02 / Столешница','03 / Свет и детали','Готовая кухня'];
 const stages=[0,.095,.32,.54,.86];
 function draw(){
+ const isMobile = window.innerWidth <= 768;
  const range=get('assembly').offsetHeight-scene.offsetHeight;
- const p=motion.matches?1:Math.max(0,Math.min(1,-get('assembly').getBoundingClientRect().top/Math.max(1,range)));
+ const p=(motion.matches || isMobile)?1:Math.max(0,Math.min(1,-get('assembly').getBoundingClientRect().top/Math.max(1,range)));
  for(const part of parts){
    const phase=Math.max(0,Math.min(1,(p-part.start)/(part.end-part.start)));
    // Zero speed at both ends, with a longer deceleration into place.
@@ -93,13 +112,16 @@ function draw(){
    part.carrier.style.visibility=t===0?'hidden':'visible';
    part.carrier.setAttribute('transform','translate('+((1-t)*part.x)+' '+((1-t)*part.y)+')');
  }
- const i=stages.findLastIndex(s=>p>=s);
+ const i=isMobile ? 0 : stages.findLastIndex(s=>p>=s);
  scene.dataset.stage=i;
- get('phase').textContent=c.phases[i][1];get('detail').textContent=c.phases[i][2];get('label').textContent=labels[i];get('quote').hidden=i!==4;
+ get('phase').textContent=c.phases[i][1];
+ get('detail').textContent=isMobile ? 'Проектируем и изготавливаем кухни на заказ под точные размеры вашей комнаты.' : c.phases[i][2];
+ get('label').textContent=labels[i];
+ get('quote').hidden=isMobile || i!==4;
  const fade=i ? Math.min(1,(p-stages[i])/.024):1;
  const away=i<4?Math.min(1,(stages[i+1]-p)/.024):1;
- document.querySelector('.copy').style.opacity=Math.min(fade,away);
- svg.setAttribute('preserveAspectRatio',innerWidth<innerHeight?'xMidYMid meet':'xMidYMid slice');
+ document.querySelector('.copy').style.opacity=isMobile ? 1 : Math.min(fade,away);
+ svg.setAttribute('preserveAspectRatio',(!isMobile && innerWidth<innerHeight)?'xMidYMid meet':'xMidYMid slice');
 }
 let pending=false;
 function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw()})}}
@@ -329,3 +351,61 @@ function setupEntrances() {
   }
 }
 setupEntrances();
+
+// Модальная форма «Рассчитать стоимость»
+function setupCalcModal() {
+  const modal = get('calc-modal');
+  const formView = get('calc-form-view');
+  const successView = get('calc-success-view');
+  const form = get('calc-form');
+  const errorEl = get('calc-error');
+  const closeBtn = get('calc-close');
+  const doneBtn = get('calc-done');
+  if (!modal || !form) return;
+
+  function openCalc() {
+    form.reset();
+    if (errorEl) errorEl.hidden = true;
+    formView.hidden = false;
+    successView.hidden = true;
+    applyDynamicBrand();
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+    const nameInput = get('calc-name');
+    if (nameInput) setTimeout(() => nameInput.focus(), 40);
+  }
+
+  function closeCalc() {
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+  }
+
+  document.querySelectorAll('[data-open-calc]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleMenu(false);
+      openCalc();
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeCalc);
+  if (doneBtn) doneBtn.addEventListener('click', closeCalc);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeCalc();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameVal = (get('calc-name')?.value || '').trim();
+    const phoneVal = (get('calc-phone')?.value || '').trim();
+    if (!nameVal || phoneVal.length < 6) {
+      if (errorEl) errorEl.hidden = false;
+      return;
+    }
+    if (errorEl) errorEl.hidden = true;
+    formView.hidden = true;
+    successView.hidden = false;
+    if (doneBtn) doneBtn.focus();
+  });
+}
+setupCalcModal();

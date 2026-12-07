@@ -145,3 +145,219 @@ html:has(#viewer[open]) {overflow:hidden}
   .plan-options button {padding-inline:8px}
 }
 .process li>span,.work .num {flex:none;white-space:nowrap}
+
+/* Мобильный Hero до 768px: сразу собранная кухня во весь экран, крупный заголовок и контрастная кнопка */
+@media (max-width: 768px) {
+  #assembly {
+    height: 100svh;
+    min-height: 600px;
+  }
+  .pinned {
+    height: 100svh;
+    min-height: 600px;
+  }
+  .room {
+    inset: 0 !important;
+    height: 100% !important;
+    filter: brightness(0.84);
+  }
+  .room::after {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 22, 16, 0.56) 0%,
+      rgba(16, 22, 16, 0.16) 36%,
+      rgba(16, 22, 16, 0.78) 76%,
+      rgba(16, 22, 16, 0.92) 100%
+    ) !important;
+  }
+  .copy,
+  .pinned[data-stage="0"] .copy,
+  .pinned[data-stage="4"] .copy {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: max(28px, env(safe-area-inset-bottom, 20px));
+    transform: none;
+    width: auto;
+    max-width: none;
+    text-align: left;
+  }
+  .copy small {
+    color: var(--accent);
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .copy h1,
+  .pinned[data-stage="0"] h1 {
+    font-size: clamp(38px, 10.5vw, 52px);
+    line-height: 0.98;
+    max-width: 12ch;
+    margin: 0;
+  }
+  .copy p,
+  .pinned[data-stage] p {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.45;
+    max-width: 34ch;
+    color: rgba(241, 233, 220, 0.92);
+  }
+  .copy .first-action {
+    display: inline-flex !important;
+    width: 100%;
+    margin-top: 20px;
+    min-height: 54px;
+    padding-inline: 24px;
+    background: var(--light);
+    color: var(--ink);
+    border: 1px solid var(--light);
+    font-weight: 600;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  }
+  .copy .first-action:hover,
+  .copy .first-action:active {
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .copy .first-action::before {
+    display: none;
+  }
+  .copy .first-action .flow-label {
+    transform: none !important;
+  }
+  .copy .first-action .flow-label::before,
+  .copy .first-action .flow-label::after {
+    display: none;
+  }
+  .scrollHint {
+    display: none !important;
+  }
+}
+
+/* Модальная форма «Рассчитать стоимость» */
+#calc-modal {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(460px, calc(100vw - 24px));
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+}
+#calc-modal::backdrop {
+  background: rgba(16, 22, 16, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+html:has(#calc-modal[open]) {
+  overflow: hidden;
+}
+.calc-card {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: clamp(24px, 5vw, 36px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+.calc-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--olive);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.calc-close:hover {
+  background: var(--olive);
+  color: var(--light);
+}
+.calc-card h2 {
+  font-size: clamp(30px, 5vw, 40px);
+  color: var(--olive);
+  padding-right: 40px;
+}
+.calc-sub {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #3a453b;
+}
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
+.calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.calc-field span {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+.calc-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 16px;
+  color: var(--ink);
+  background: #f6f2ea;
+  border: 1px solid #25332645;
+  border-radius: 3px;
+}
+.calc-field input:focus {
+  outline: 2px solid var(--olive);
+  outline-offset: 1px;
+  background: #ffffff;
+}
+.calc-error {
+  margin: 0;
+  font-size: 13px;
+  color: #9e2135;
+}
+.calc-submit,
+.calc-done {
+  width: 100%;
+  margin-top: 6px;
+  background: var(--olive);
+  color: var(--light);
+  border-color: var(--olive);
+}
+.calc-success {
+  text-align: center;
+  padding-block: 12px 4px;
+}
+.calc-check {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--light);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+.calc-success h3 {
+  font-size: 34px;
+  color: var(--olive);
+}
+.calc-success p {
+  margin: 12px auto 22px;
+  max-width: 34ch;
+  font-size: 15px;
+  color: #3a453b;
+}

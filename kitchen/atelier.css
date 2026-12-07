@@ -146,7 +146,7 @@ html:has(#viewer[open]) {overflow:hidden}
 }
 .process li>span,.work .num {flex:none;white-space:nowrap}
 
-/* Мгновенный статичный Hero-постер (показывается за 0.2с до подгрузки скролл-слоёв) */
+/* Мгновенный Hero с собранной кухней и плавной сменой ракурсов при скролле */
 .hero-poster {
   position: absolute;
   inset: 0;
@@ -154,7 +154,9 @@ html:has(#viewer[open]) {overflow:hidden}
   height: 100%;
   display: block;
   z-index: 1;
-  transition: opacity 280ms ease;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hero-poster img {
   width: 100%;
@@ -163,17 +165,8 @@ html:has(#viewer[open]) {overflow:hidden}
   object-position: center;
   display: block;
 }
-.room.is-interactive .hero-poster {
-  opacity: 0;
-  pointer-events: none;
-}
-#interior {
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 240ms ease;
-}
-.room.is-interactive #interior {
-  opacity: 1;
+.pinned[data-stage="4"] .first-action {
+  display: inline-flex;
 }
 
 /* Мобильный Hero до 768px: сразу собранная кухня во весь экран, крупный заголовок и контрастная кнопка */
@@ -386,8 +379,145 @@ html:has(#calc-modal[open]) {
   color: var(--olive);
 }
 .calc-success p {
-  margin: 12px auto 22px;
+  margin: 12px auto 16px;
   max-width: 34ch;
   font-size: 15px;
   color: #3a453b;
+}
+.calc-success-summary {
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #ded9cc;
+  color: var(--olive) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+}
+
+/* 3-шаговый квиз-калькулятор */
+.quiz-progress {
+  margin-bottom: 18px;
+  padding-right: 48px;
+}
+.quiz-step-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 8px;
+}
+.quiz-bar {
+  height: 4px;
+  width: 100%;
+  background: #25332622;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.quiz-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--olive);
+  border-radius: 99px;
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.quiz-group {
+  margin-top: 16px;
+}
+.quiz-group-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 8px;
+}
+.quiz-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.quiz-choice {
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid #25332640;
+  background: #f6f2ea;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.quiz-choice.is-selected {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--light);
+}
+.quiz-nav {
+  margin-top: 20px;
+}
+.quiz-nav-split {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quiz-nav-split .calc-submit {
+  margin-top: 0;
+  flex: 1;
+}
+.quiz-back {
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 3px;
+  border: 1px solid #25332645;
+  background: transparent;
+  color: var(--olive);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.quiz-back:hover {
+  background: #ded9cc;
+}
+.quiz-estimate {
+  padding: 16px 18px;
+  border-radius: 5px;
+  background: var(--olive);
+  color: var(--light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.quiz-estimate-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.quiz-estimate-price {
+  font-family: var(--display);
+  font-size: clamp(30px, 5vw, 38px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--light);
+}
+.quiz-estimate-meta {
+  font-size: 13px;
+  color: rgba(241, 233, 220, 0.82);
+}
+@media (max-width: 420px) {
+  .quiz-pills {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,5 +1,5 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ателье кухонь</title><link rel="preload" as="image" href="interior/kitchen-mobile.webp" media="(max-width:768px)" fetchpriority="high"><link rel="preload" as="image" href="interior/kitchen.webp" media="(min-width:769px)" fetchpriority="high"><style>html.brand-hydrating [data-brand],html.brand-hydrating #aboutTitle{visibility:hidden}</style><script>(function(){try{var p=new URLSearchParams(location.search),r=p.get('brand');if(r){var b=decodeURIComponent(r.replace(/\+/g,' ')).trim().slice(0,60);if(b){window.__DYNAMIC_BRAND__=b;document.title=b+' — Кухни на заказ';document.documentElement.classList.add('brand-hydrating');}}}catch(e){}})();</script><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="atelier.css?v=5"></head><body>
-<header><div class="wrap bar"><a class="brand" href="#assembly"><strong data-brand>Ателье кухонь</strong><small>Кухни на заказ</small></a><nav id="navigation" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#materials">Материалы</a><a href="#steps">Как мы работаем</a><a href="#studio">О студии</a><a href="#contact">Контакты</a></nav><button type="button" class="button outline" data-open-calc data-fill="Рассчитать стоимость">Рассчитать стоимость</button><button id="menu" aria-expanded="false" aria-controls="navigation">Меню</button></div></header><main><section id="assembly" aria-label="Сборка кухни"><div class="pinned"><div class="room"><picture class="hero-poster"><source media="(max-width:768px)" srcset="interior/kitchen-mobile.webp" type="image/webp"><img src="interior/kitchen.webp" width="1440" height="810" alt="Кухня с дубовым островом и каменной столешницей" fetchpriority="high" decoding="sync"></picture><svg id="interior" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs></defs></svg></div><div class="copy"><small id="label"></small><h1 id="phase">Кухня по вашим размерам</h1><p id="detail"></p><button type="button" class="button first-action flow" data-open-calc><span class="flow-label">Рассчитать стоимость</span></button></div><a class="scrollHint" href="#assembly">Прокрутите ↓</a></div></section>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ателье кухонь</title><link rel="preload" as="image" href="interior/kitchen-mobile.webp" media="(max-width:768px)" fetchpriority="high"><link rel="preload" as="image" href="interior/kitchen.webp" media="(min-width:769px)" fetchpriority="high"><style>html.brand-hydrating [data-brand],html.brand-hydrating #aboutTitle{visibility:hidden}</style><script>(function(){try{var p=new URLSearchParams(location.search),r=p.get('brand');if(r){var b=decodeURIComponent(r.replace(/\+/g,' ')).trim().slice(0,60);if(b){window.__DYNAMIC_BRAND__=b;document.title=b+' — Кухни на заказ';document.documentElement.classList.add('brand-hydrating');}}}catch(e){}})();</script><link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="atelier.css?v=6"></head><body>
+<header><div class="wrap bar"><a class="brand" href="#assembly"><strong data-brand>Ателье кухонь</strong><small>Кухни на заказ</small></a><nav id="navigation" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#materials">Материалы</a><a href="#steps">Как мы работаем</a><a href="#studio">О студии</a><a href="#contact">Контакты</a></nav><button type="button" class="button outline" data-open-calc data-fill="Рассчитать стоимость">Рассчитать стоимость</button><button id="menu" aria-expanded="false" aria-controls="navigation">Меню</button></div></header><main><section id="assembly" aria-label="Кухня по вашим размерам"><div class="pinned"><div class="room"><picture class="hero-poster" id="heroCamera"><source media="(max-width:768px)" srcset="interior/kitchen-mobile.webp" type="image/webp"><img src="interior/kitchen.webp" width="1440" height="810" alt="Кухня с дубовым островом и каменной столешницей" fetchpriority="high" decoding="sync"></picture></div><div class="copy"><small id="label"></small><h1 id="phase">Кухня по вашим размерам</h1><p id="detail"></p><button type="button" class="button first-action flow" data-open-calc><span class="flow-label">Рассчитать стоимость</span></button></div><a class="scrollHint" href="#assembly">Прокрутите ↓</a></div></section>
 <div id="study"><section id="projects" class="portfolio"><div class="folio"><h2>Кухни в разных стилях</h2><div class="works"></div></div></section><section class="samples" id="materials"><div class="folio"><h2>Материалы и наполнение</h2><div class="swatches"></div><figure class="storage">
 <div class="drawer-photo"><img src="images/drawers.webp" loading="lazy" decoding="async" width="1440" height="960" alt="Три открытых дубовых ящика с приборами, тарелками и кастрюлями">
 <button data-drawer="0" aria-label="Лоток для приборов" aria-pressed="true">1</button>
@@ -16,25 +16,81 @@
 <dialog id="calc-modal" aria-labelledby="calc-title">
 <div class="calc-card">
 <button type="button" class="calc-close" id="calc-close" aria-label="Закрыть">×</button>
-<div id="calc-form-view">
-<h2 id="calc-title">Рассчитать стоимость</h2>
-<p class="calc-sub">Оставьте контакты — дизайнер <span data-brand>Ателье кухонь</span> свяжется с вами и подготовит предварительный расчёт.</p>
+<div id="calc-quiz-view">
+<div class="quiz-progress">
+<span class="quiz-step-label" id="quiz-step-label">Шаг 1 из 3</span>
+<div class="quiz-bar"><span class="quiz-bar-fill" id="quiz-bar-fill" style="width:33.33%"></span></div>
+</div>
+
+<!-- Шаг 1: Планировка -->
+<div class="quiz-step" data-quiz-step="1">
+<h2 id="calc-title">Выберите планировку</h2>
+<p class="calc-sub">Подберём конфигурацию и рассчитаем ориентир стоимости за 30 секунд.</p>
+<div class="quiz-grid" role="group" aria-label="Планировка кухни">
+<button type="button" class="quiz-choice" data-q-layout="Прямая" data-price="115000" aria-pressed="false">Прямая</button>
+<button type="button" class="quiz-choice is-selected" data-q-layout="Угловая" data-price="135000" aria-pressed="true">Угловая</button>
+<button type="button" class="quiz-choice" data-q-layout="П-образная" data-price="165000" aria-pressed="false">П-образная</button>
+<button type="button" class="quiz-choice" data-q-layout="С островом" data-price="195000" aria-pressed="false">С островом</button>
+</div>
+<div class="quiz-nav">
+<button type="button" class="button calc-submit" id="quiz-next-1">Далее →</button>
+</div>
+</div>
+
+<!-- Шаг 2: Размер и стиль -->
+<div class="quiz-step" data-quiz-step="2" hidden>
+<h2>Размер и стиль кухни</h2>
+<div class="quiz-group">
+<span class="quiz-group-title">Примерный размер кухни</span>
+<div class="quiz-pills" role="group" aria-label="Размер кухни">
+<button type="button" class="quiz-choice is-selected" data-q-size="до 3 м" data-add="0" aria-pressed="true">до 3 м</button>
+<button type="button" class="quiz-choice" data-q-size="3–4.5 м" data-add="35000" aria-pressed="false">3–4.5 м</button>
+<button type="button" class="quiz-choice" data-q-size="более 4.5 м" data-add="75000" aria-pressed="false">более 4.5 м</button>
+</div>
+</div>
+<div class="quiz-group">
+<span class="quiz-group-title">Стиль</span>
+<div class="quiz-pills" role="group" aria-label="Стиль кухни">
+<button type="button" class="quiz-choice is-selected" data-q-style="Современный" data-add="0" aria-pressed="true">Современный</button>
+<button type="button" class="quiz-choice" data-q-style="Неоклассика" data-add="15000" aria-pressed="false">Неоклассика</button>
+<button type="button" class="quiz-choice" data-q-style="Лофт" data-add="10000" aria-pressed="false">Лофт</button>
+</div>
+</div>
+<div class="quiz-nav quiz-nav-split">
+<button type="button" class="quiz-back" id="quiz-back-2">← Назад</button>
+<button type="button" class="button calc-submit" id="quiz-next-2">Показать расчёт →</button>
+</div>
+</div>
+
+<!-- Шаг 3: Предварительный расчёт + контакты -->
+<div class="quiz-step" data-quiz-step="3" hidden>
+<div class="quiz-estimate">
+<span class="quiz-estimate-label">Предварительный расчёт:</span>
+<strong class="quiz-estimate-price" id="quiz-estimate-price">от 135 000 ₽</strong>
+<span class="quiz-estimate-meta" id="quiz-estimate-meta">Угловая • до 3 м • Современный</span>
+</div>
 <form id="calc-form" class="calc-form" novalidate>
 <label class="calc-field"><span>Имя</span><input type="text" name="name" id="calc-name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
 <label class="calc-field"><span>Телефон</span><input type="tel" name="phone" id="calc-phone" required autocomplete="tel" placeholder="+7 (999) 000-00-00"></label>
 <p class="calc-error" id="calc-error" hidden>Пожалуйста, укажите имя и номер телефона.</p>
-<button type="submit" class="button calc-submit">Получить расчёт</button>
+<div class="quiz-nav quiz-nav-split">
+<button type="button" class="quiz-back" id="quiz-back-3">← Назад</button>
+<button type="submit" class="button calc-submit">Получить точный расчёт</button>
+</div>
 </form>
 </div>
+</div>
+
 <div id="calc-success-view" class="calc-success" hidden>
 <div class="calc-check" aria-hidden="true">✓</div>
 <h3>Заявка принята</h3>
-<p>Спасибо! Дизайнер <span data-brand>Ателье кухонь</span> свяжется с вами в ближайшее время, чтобы обсудить размеры и рассчитать стоимость кухни.</p>
+<p>Спасибо! Дизайнер <span data-brand>Ателье кухонь</span> свяжется с вами в ближайшее время, чтобы уточнить детали и подготовить точный расчёт.</p>
+<p class="calc-success-summary" id="calc-success-summary"></p>
 <button type="button" class="button calc-done" id="calc-done">Закрыть</button>
 </div>
 </div>
 </dialog>
-<script src="client.js?v=5"></script><script src="app.js?v=5"></script>
+<script src="client.js?v=6"></script><script src="app.js?v=6"></script>
 <script>
 (function () {
   function applyBrandFromQuery() {

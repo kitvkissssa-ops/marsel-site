@@ -46,110 +46,49 @@ document.documentElement.style.setProperty('--accent', c.accent);
 applyDynamicBrand();
 document.addEventListener('DOMContentLoaded', applyDynamicBrand);
 
-const svg = get('interior');
-const defs = svg.querySelector('defs');
-const parts = [];
 const scene = document.querySelector('.pinned');
-const roomEl = document.querySelector('.room');
-let assemblyInitialized = false;
+const heroCamera = get('heroCamera');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const labels = [activeBrand, '01 / Фасады', '02 / Столешница', '03 / Свет и детали', 'Готовая кухня'];
+const stages = [0, .14, .38, .62, .86];
+// Плавные ракурсы собранной кухни при скролле на десктопе (с первого кадра сразу показана готовая кухня)
+const cameraAngles = [
+  'scale(1) translate3d(0%, 0%, 0)',
+  'scale(1.13) translate3d(4%, 2%, 0)',
+  'scale(1.18) translate3d(-2%, -5%, 0)',
+  'scale(1.12) translate3d(0%, 4.5%, 0)',
+  'scale(1.03) translate3d(0%, 0%, 0)'
+];
 
-function node(name, attrs, parent) {
-  const el = document.createElementNS(svg.namespaceURI,name);
-  for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
-  parent.append(el);
-  return el;
+function draw() {
+  const isMobile = window.innerWidth <= 768;
+  const range = get('assembly').offsetHeight - scene.offsetHeight;
+  const p = (motion.matches || isMobile) ? 0 : Math.max(0, Math.min(1, -get('assembly').getBoundingClientRect().top / Math.max(1, range)));
+  const i = isMobile ? 0 : stages.findLastIndex(s => p >= s);
+  scene.dataset.stage = i;
+  if (heroCamera) {
+    heroCamera.style.transform = (isMobile || motion.matches) ? 'none' : cameraAngles[i];
+  }
+  get('phase').textContent = c.phases[i][1];
+  get('detail').textContent = isMobile ? 'Проектируем и изготавливаем кухни на заказ под точные размеры вашей комнаты.' : c.phases[i][2];
+  get('label').textContent = labels[i];
+  const fade = i ? Math.min(1, (p - stages[i]) / .028) : 1;
+  const away = i < 4 ? Math.min(1, (stages[i + 1] - p) / .028) : 1;
+  document.querySelector('.copy').style.opacity = isMobile ? 1 : Math.min(fade, away);
 }
-function piece(name, file, path, start, end, x, y, fade = 0, parent = svg) {
-  const clip = node('clipPath', {id:name}, defs);
-  node('path', {d:path}, clip);
-  const carrier = node('g', {'data-piece':name}, parent);
-  const cutout = node('g', {'clip-path':'url(#'+name+')'}, carrier);
-  node('image', {href:'interior/'+file+'.webp', width:1672, height:941, preserveAspectRatio:'none'}, cutout);
-  if (end > start) parts.push({carrier,start,end,x,y,fade});
+let pending = false;
+function schedule() { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; draw(); }); } }
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('resize', schedule);
+motion.addEventListener('change', draw);
+const scrollHintEl = document.querySelector('.scrollHint');
+if (scrollHintEl) {
+  scrollHintEl.onclick = e => {
+    e.preventDefault();
+    scrollTo({ top: get('assembly').offsetTop + .2 * (get('assembly').offsetHeight - scene.offsetHeight), behavior: 'smooth' });
+  };
 }
-const rect = (x,y,w,h) => `M${x} ${y}h${w}v${h}h-${w}Z`;
-
-function initDesktopAssemblyLayers() {
-  if (assemblyInitialized || window.innerWidth <= 768) return;
-  assemblyInitialized = true;
-
-  node('image', {href:'interior/room.webp', width:1672, height:941, preserveAspectRatio:'none'}, svg);
-  piece('splash','joinery','M597 464H724V408H1071V464H1556V556H597Z',.49,.82,0,147);
-  piece('pantry','joinery','M250 181H602L610 192L601 201L598 713V741H258L255 714V197Z',.08,.31,0,42,.25);
-  const bays = [597,769,1061,1228,1401,1595];
-  const starts = [.105,.15,.175,.14,.09];
-  starts.forEach((start,i) => {
-    piece('base'+i,'joinery',rect(bays[i],566,bays[i+1]-bays[i],175),start,start+.18,0,44,.25);
-  });
-  piece('counter','joinery','M596 557L611 551H1571L1597 557V567H596Z',.28,.43,0,12,.23);
-  piece('upper','joinery','M1212 263L1218 261H1481L1476 272V470H1217V274Z',.235,.45,0,48,.24);
-
-  const island = node('g', {'data-piece':'island'}, svg);
-  const blur = node('filter',{id:'shadowBlur',x:'-30%',y:'-100%',width:'160%',height:'300%'},defs);
-  node('feGaussianBlur',{stdDeviation:8},blur);
-  node('ellipse',{cx:843,cy:859,rx:490,ry:12,fill:'#261a10',opacity:.46,filter:'url(#shadowBlur)'},island);
-  const islandBody = 'M340.8 615.6L414 589.3H1250.2L1331 615.4V865.7H1310L1296 853.5H376L359.8 866H340.8Z';
-  const tap = 'M836 591L837.6 584L837 579Q835 575 837.1 572L837.6 564L836.5 562L837.6 560V520Q838 493 848.2 491.5Q858.8 488 862 515L863 525H856.8L856 516Q854 497 850 497Q844.5 495 843.7 520V560L844.7 562L843.5 565L844.8 574H868.7V569L870.6 564H864L862.6 563V560.4H870.5L872 558.2L873.9 560.4H881L883 562L881.4 564H874L874 569Q879 575 875.2 583V591H869.5V582L868.7 579.4H845L843.6 584V591Z M837.6 575.2H823V574H820.8V575.6H813.5V573.9H809Q805 576.8 808.3 580H813V578.8H821V580H823V578.9H838Z';
-  piece('island-surface','kitchen',islandBody+' '+tap,0,0,0,0,0,island);
-  parts.push({carrier:island,start:.31,end:.80,x:1380,y:0,fade:0});
-  [566,837,1106].forEach((x,i) => {
-    const path = `M${x-.85} 0h1.7v277l3.4 3v9l3 4q27 6 28 32q1 23 -18 31q-16 5 -30 0q-22 -8 -20 -31q1 -24 28 -32l3 -4v-9l2 -3Z`;
-    piece('lamp'+i,'kitchen',path,.51+i*.028,.79+i*.028,0,-364);
-  });
-  const bounds = node('clipPath',{id:'room-bounds'},defs);
-  node('rect',{width:1672,height:941},bounds);
-  const movingLayers = Array.from(svg.children).filter(el => el.tagName.toLowerCase() === 'g');
-  const roomLayers = node('g',{'clip-path':'url(#room-bounds)'},svg);
-  movingLayers.forEach(layer => roomLayers.append(layer));
-  draw();
-}
-
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const labels=[activeBrand,'01 / Фасады','02 / Столешница','03 / Свет и детали','Готовая кухня'];
-const stages=[0,.095,.32,.54,.86];
-function draw(){
- const isMobile = window.innerWidth <= 768;
- const range=get('assembly').offsetHeight-scene.offsetHeight;
- const p=(motion.matches || isMobile)?1:Math.max(0,Math.min(1,-get('assembly').getBoundingClientRect().top/Math.max(1,range)));
- if (!isMobile && p > 0.01 && !assemblyInitialized) {
-   initDesktopAssemblyLayers();
- }
- if (roomEl) {
-   roomEl.classList.toggle('is-interactive', !isMobile && assemblyInitialized && p > 0.01);
- }
- for(const part of parts){
-   const phase=Math.max(0,Math.min(1,(p-part.start)/(part.end-part.start)));
-   // Zero speed at both ends, with a longer deceleration into place.
-   const t = phase * phase * (6 - 8 * phase + 3 * phase * phase);
-   if (part.fade) {
-     const reveal = Math.min(1, phase / part.fade);
-     part.carrier.style.opacity = reveal * reveal * (3 - 2 * reveal);
-   }
-   part.carrier.style.visibility=t===0?'hidden':'visible';
-   part.carrier.setAttribute('transform','translate('+((1-t)*part.x)+' '+((1-t)*part.y)+')');
- }
- const i=isMobile ? 0 : stages.findLastIndex(s=>p>=s);
- scene.dataset.stage=i;
- get('phase').textContent=c.phases[i][1];
- get('detail').textContent=isMobile ? 'Проектируем и изготавливаем кухни на заказ под точные размеры вашей комнаты.' : c.phases[i][2];
- get('label').textContent=labels[i];
- const quoteBtn = get('quote');
- if (quoteBtn) quoteBtn.hidden = isMobile || i !== 4;
- const fade=i ? Math.min(1,(p-stages[i])/.024):1;
- const away=i<4?Math.min(1,(stages[i+1]-p)/.024):1;
- document.querySelector('.copy').style.opacity=isMobile ? 1 : Math.min(fade,away);
- svg.setAttribute('preserveAspectRatio',(!isMobile && innerWidth<innerHeight)?'xMidYMid meet':'xMidYMid slice');
-}
-let pending=false;
-function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw()})}}
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);motion.addEventListener('change',draw);
-document.querySelector('.scrollHint').onclick=e=>{e.preventDefault();initDesktopAssemblyLayers();scrollTo({top:get('assembly').offsetTop+.18*(get('assembly').offsetHeight-scene.offsetHeight),behavior:'smooth'})};
 draw();
-// На десктопе подгружаем кадры скролл-анимации в фоне уже после отрисовки первого экрана
-if (window.innerWidth > 768 && !motion.matches) {
-  const preloadIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
-  preloadIdle(() => initDesktopAssemblyLayers());
-}
 
 
 function add(tag, parent, text) {
@@ -379,27 +318,99 @@ function setupEntrances() {
 }
 setupEntrances();
 
-// Модальная форма «Рассчитать стоимость»
+// 3-шаговый мини-калькулятор (квиз) «Рассчитать стоимость»
 function setupCalcModal() {
   const modal = get('calc-modal');
-  const formView = get('calc-form-view');
+  const quizView = get('calc-quiz-view');
   const successView = get('calc-success-view');
   const form = get('calc-form');
   const errorEl = get('calc-error');
   const closeBtn = get('calc-close');
   const doneBtn = get('calc-done');
-  if (!modal || !form) return;
+  const stepLabel = get('quiz-step-label');
+  const barFill = get('quiz-bar-fill');
+  const priceEl = get('quiz-estimate-price');
+  const metaEl = get('quiz-estimate-meta');
+  const summaryEl = get('calc-success-summary');
+  if (!modal || !form || !quizView) return;
+
+  const quizSteps = Array.from(modal.querySelectorAll('[data-quiz-step]'));
+  const state = {
+    layout: 'Угловая',
+    basePrice: 135000,
+    size: 'до 3 м',
+    sizeAdd: 0,
+    style: 'Современный',
+    styleAdd: 0
+  };
+
+  function updateEstimate() {
+    const total = state.basePrice + state.sizeAdd + state.styleAdd;
+    const formatted = total.toLocaleString('ru-RU');
+    if (priceEl) priceEl.textContent = 'от ' + formatted + ' ₽';
+    if (metaEl) metaEl.textContent = `${state.layout} • ${state.size} • ${state.style}`;
+    return `Ориентир: от ${formatted} ₽ (${state.layout}, ${state.size}, ${state.style})`;
+  }
+
+  function showStep(stepNum) {
+    quizSteps.forEach((el) => {
+      el.hidden = Number(el.dataset.quizStep) !== stepNum;
+    });
+    if (stepLabel) stepLabel.textContent = `Шаг ${stepNum} из 3`;
+    if (barFill) barFill.style.width = `${(stepNum / 3) * 100}%`;
+    if (stepNum === 3) {
+      updateEstimate();
+      const nameInput = get('calc-name');
+      if (nameInput) setTimeout(() => nameInput.focus(), 40);
+    }
+  }
+
+  function bindChoiceGroup(selector, onSelect) {
+    const buttons = Array.from(modal.querySelectorAll(selector));
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        onSelect(btn);
+        updateEstimate();
+      });
+    });
+  }
+
+  bindChoiceGroup('[data-q-layout]', (btn) => {
+    state.layout = btn.dataset.qLayout;
+    state.basePrice = Number(btn.dataset.price || 135000);
+  });
+  bindChoiceGroup('[data-q-size]', (btn) => {
+    state.size = btn.dataset.qSize;
+    state.sizeAdd = Number(btn.dataset.add || 0);
+  });
+  bindChoiceGroup('[data-q-style]', (btn) => {
+    state.style = btn.dataset.qStyle;
+    state.styleAdd = Number(btn.dataset.add || 0);
+  });
+
+  const next1 = get('quiz-next-1');
+  const back2 = get('quiz-back-2');
+  const next2 = get('quiz-next-2');
+  const back3 = get('quiz-back-3');
+  if (next1) next1.addEventListener('click', () => showStep(2));
+  if (back2) back2.addEventListener('click', () => showStep(1));
+  if (next2) next2.addEventListener('click', () => showStep(3));
+  if (back3) back3.addEventListener('click', () => showStep(2));
 
   function openCalc() {
     form.reset();
     if (errorEl) errorEl.hidden = true;
-    formView.hidden = false;
+    quizView.hidden = false;
     successView.hidden = true;
+    showStep(1);
     applyDynamicBrand();
     if (typeof modal.showModal === 'function') modal.showModal();
     else modal.setAttribute('open', '');
-    const nameInput = get('calc-name');
-    if (nameInput) setTimeout(() => nameInput.focus(), 40);
   }
 
   function closeCalc() {
@@ -430,7 +441,8 @@ function setupCalcModal() {
       return;
     }
     if (errorEl) errorEl.hidden = true;
-    formView.hidden = true;
+    if (summaryEl) summaryEl.textContent = updateEstimate();
+    quizView.hidden = true;
     successView.hidden = false;
     if (doneBtn) doneBtn.focus();
   });

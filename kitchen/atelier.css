@@ -1,0 +1,147 @@
+#study {color:var(--olive)}
+.folio {width:min(88%,1536px); margin-inline:auto}
+#study section {padding-block:clamp(54px,6vw,112px)}
+#study h2 {font-size:clamp(44px,5.4vw,88px);line-height:1.01;letter-spacing:-.035em}
+#study h3 {font-size:clamp(26px,2.7vw,46px)}
+#study p,#drawing figcaption {max-width:49ch;text-wrap:pretty}
+#study figure img,.essay>img {display:block;width:100%;object-fit:cover}
+.portfolio h2,.samples h2 {margin-bottom:36px}
+.work figcaption {display:flex;gap:18px;align-items:baseline;margin-top:16px}
+.work p,.swatches p,.storage p,.process p,.essay p {margin-top:10px}
+.num,.process li>span {font-variant-numeric:tabular-nums}
+.num {font-size:14px}
+.samples#materials {background:var(--olive);color:var(--light)}
+.swatches {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.swatches img {aspect-ratio:1.75}
+.swatches figcaption {padding-top:14px}
+.storage {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%;max-width:860px;margin:48px auto 0;border-top:1px solid #c7cbb060;padding-top:28px}
+.storage svg {width:100%}
+.layout,.essay,.process {display:grid;align-items:center;gap:6%;grid-template-columns:1fr 1.15fr}
+.essay img {aspect-ratio:1.3}
+.essay h2 {margin-bottom:18px}
+.plan-options {display:flex;flex-direction:column;align-items:stretch;margin-top:32px;max-width:390px}
+.plan-options button {display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:8px 12px;background:transparent;border:0;border-bottom:1px solid var(--rule);color:var(--olive);text-align:left;cursor:pointer}
+.plan-options button[aria-pressed=true] {background:var(--olive);color:var(--light)}
+.plan-options button[aria-pressed=true]::after {content:'✓' / ''}
+#drawing {background:#dedbcc;padding:16px clamp(16px,3vw,48px) 28px}
+#drawing svg {width:100%;display:block;max-height:380px}
+#drawing figcaption {min-height:4.5em;margin:auto}
+.process {align-items:start;border-top:1px solid var(--rule)}
+.process ol {list-style:none;margin:0;padding:0}
+.process li {display:flex;gap:20px;border-top:1px solid var(--rule);padding:18px 0}
+.process li>span {font-family:var(--display);font-size:32px;line-height:1}
+#study #contact h2 {font-size:clamp(46px,5vw,80px)}
+.messengers svg {width:24px;height:24px}
+/* B: a room at wall scale, then an index of two more interiors on the workbench. */
+.portfolio {background:var(--ink);color:var(--light)}
+.portfolio>.folio {width:100%;max-width:none}
+.portfolio h2 {margin-inline:6%}
+.works {display:grid;grid-template-columns:1fr 1fr;gap:52px 0}
+.w0 {grid-column:1/-1;position:relative}
+.w0 img {height:clamp(340px,44vw,730px)}
+.w0 figcaption {position:absolute;bottom:0;left:0;background:var(--olive);padding:24px 4%;width:min(510px,90%)}
+.w1,.w2 {margin-inline:8%}
+.w1 img,.w2 img {aspect-ratio:2.3}
+.samples>.folio {display:grid;grid-template-columns:1.6fr 1fr;gap:32px 5%;align-items:center}
+.samples h2 {grid-column:1/-1;margin:0}
+.swatches {display:block}
+.swatches figure {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px;border-top:1px solid #c7cbb060;padding:12px 0}
+.storage {display:block;border:0;margin:0}
+.essay {width:100%;max-width:none;grid-template-columns:1.7fr 1fr;background:#dcd7c8;padding:0!important}
+.essay>div {padding:32px 14% 32px 0}
+.essay img {aspect-ratio:1.5;height:100%}
+.process {display:block}
+.process ol {display:grid;grid-template-columns:1fr 1fr;gap:0 8%;margin-top:32px}
+@media(max-width:850px){
+ #study .folio {width:90%}
+ #study .layout,#study .essay,#study .process,.samples>.folio  {display:block}
+ #study .essay>div {padding:24px 0 0}
+ #study .essay>img {height:auto;aspect-ratio:1.7}
+ #study .essay {padding:32px 5%!important;width:100%}
+ #drawing,.process ol,.swatches {margin-top:24px}
+ .plan-options {display:flex;flex-direction:row;flex-wrap:wrap;gap:4px;max-width:none}
+ .portfolio>.folio {width:100%!important}
+}
+@media(max-width:600px){
+ #study section {padding-block:44px}
+ #study .works,#study .w0,.process ol {display:block}
+.w1,.w2  {margin:0}
+ .works .work:not(:first-child) {margin:32px 6% 0}
+ .w0 figcaption {position:static;width:100%;margin:0}
+ .w0 img {height:290px}
+ #study .swatches {display:block}
+ #study .swatches figure {display:grid;grid-template-columns:38% 1fr;gap:16px;align-items:center;padding:10px 0}
+ #study .swatches img {aspect-ratio:1.15}
+ #study .swatches figcaption {padding:0}
+ .storage {display:block}
+ #study .storage svg {max-height:156px}
+}
+#study { overflow-wrap: anywhere }
+#study .swatches figure { grid-template-columns: 1.45fr 1fr }
+.storage { width:100%; max-width:480px; justify-self:center }
+.plan-options button { min-height:52px; padding-inline:16px; font-weight:550; gap:8px }
+.plan-options button:focus-visible { outline:2px solid var(--olive); outline-offset:2px; z-index:1 }
+@media (hover:hover) { .plan-options button[aria-pressed=false]:hover { background:var(--accent) } }
+#study .messengers, #demo-phone-note { font-size:16px }
+.messengers svg { flex:none }
+@media(max-width:850px){ .storage { margin:28px auto 0 } }
+@media(max-width:600px){ #study .swatches figure { grid-template-columns:46% 1fr } }
+
+.drawer-photo,.open-photo {position:relative}
+.drawer-photo img {width:100%;height:auto;display:block}
+.drawer-photo button {position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;isolation:isolate;font:500 14px var(--body)}
+.drawer-photo button::before {content:"";position:absolute;inset:8px;border:1px solid var(--light);background:var(--paper);border-radius:50%;z-index:-1}
+.drawer-photo button[aria-pressed=true] {color:var(--light)}
+.drawer-photo button[aria-pressed=true]::before {background:var(--olive)}
+[data-drawer="0"] {top:15%;left:58%}
+[data-drawer="1"] {top:34%;left:48%}
+[data-drawer="2"] {top:59%;left:43%}
+.storage figcaption {padding-top:18px}
+#drawer-note {min-height:6em}
+.open-photo {display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.open-photo::after {content:"⤢" / "";position:absolute;right:12px;top:12px;background:var(--olive);color:var(--light);width:32px;line-height:32px;font-size:22px}
+#viewer {position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:clamp(16px,3vw,48px);background:var(--ink);color:var(--paper);overflow:auto}
+#viewer[open] {display:grid;grid-template-rows:auto minmax(130px,1fr) auto;gap:16px}
+#viewer img {width:100%;height:100%;object-fit:contain;min-height:0}
+#viewer button {min-height:44px;min-width:44px;padding:0 14px;background:transparent;color:inherit;border:1px solid var(--accent);border-radius:3px;cursor:pointer}
+.dismiss {justify-self:end}
+.viewer-foot {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.viewer-foot h2 {font-size:clamp(28px,3vw,46px)}
+.viewer-foot p {max-width:62ch;margin-top:8px;overflow-wrap:anywhere}
+.viewer-nav {display:flex;gap:8px}
+html:has(#viewer[open]) {overflow:hidden}
+#study .messengers {border-top:1px solid var(--accent);width:fit-content;padding-top:14px;font-size:18px;font-weight:500}
+#study .messengers svg {width:28px;height:28px}
+#drawing {display:grid}
+#drawing figure {grid-area:1/1}
+#drawing figure[hidden] {display:block;opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ #drawing figure {transition:opacity 220ms ease,visibility 220ms}
+ .photo-reveal.reveal-pending {clip-path:inset(0 0 100% 0)}
+ .photo-reveal.revealed {animation:reveal-photo 850ms cubic-bezier(.215,.61,.355,1)}
+ @keyframes reveal-photo {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+}
+@media(max-width:600px){.viewer-foot {align-items:start;flex-direction:column}}
+
+/* Project photography keeps the approved grid while the supporting frames show different details. */
+#study :is(p,#drawing figcaption) {font-size:clamp(16px,1.23vw,19px);line-height:1.5}
+.w1 img {object-position:50% 39%}
+.w2 img {object-position:50% 67%}
+.open-photo:focus-visible img {clip-path:none;animation:none}
+#drawing.instant-swap figure {transition:none}
+#drawing svg .plan-mark {fill:var(--olive);stroke:none;font:500 11px var(--body)}
+.plan-options button {justify-content:start}
+.plan-options button::before {content:"";width:8px;height:8px;border:1px solid currentColor;border-radius:50%;flex:none;margin-right:4px}
+.plan-options button[aria-pressed=true]::before {background:currentColor}
+.plan-options button[aria-pressed=true]::after {margin-left:auto}
+@media(min-width:851px) {
+  #study .layout {gap:4%}
+  #study .samples>.folio {align-items:start}
+  #study .storage {align-self:center}
+}
+@media(max-width:600px){
+  #study h2 {font-size:clamp(39px,8.8vw,48px)}
+  .plan-options {display:grid;grid-template-columns:1fr 1fr}
+  .plan-options button {padding-inline:8px}
+}
+.process li>span,.work .num {flex:none;white-space:nowrap}

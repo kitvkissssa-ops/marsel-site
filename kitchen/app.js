@@ -341,7 +341,8 @@ function setupCalcModal() {
     size: 'до 3 м',
     sizeAdd: 0,
     style: 'Современный',
-    styleAdd: 0
+    styleAdd: 0,
+    messenger: 'MAX'
   };
 
   function updateEstimate() {
@@ -349,7 +350,7 @@ function setupCalcModal() {
     const formatted = total.toLocaleString('ru-RU');
     if (priceEl) priceEl.textContent = 'от ' + formatted + ' ₽';
     if (metaEl) metaEl.textContent = `${state.layout} • ${state.size} • ${state.style}`;
-    return `Ориентир: от ${formatted} ₽ (${state.layout}, ${state.size}, ${state.style})`;
+    return `Ориентир: от ${formatted} ₽ (${state.layout}, ${state.size}, ${state.style}) • ${state.messenger}`;
   }
 
   function showStep(stepNum) {
@@ -391,6 +392,9 @@ function setupCalcModal() {
   bindChoiceGroup('[data-q-style]', (btn) => {
     state.style = btn.dataset.qStyle;
     state.styleAdd = Number(btn.dataset.add || 0);
+  });
+  bindChoiceGroup('[data-q-messenger]', (btn) => {
+    state.messenger = btn.dataset.qMessenger;
   });
 
   const next1 = get('quiz-next-1');

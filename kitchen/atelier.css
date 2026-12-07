@@ -146,7 +146,39 @@ html:has(#viewer[open]) {overflow:hidden}
 }
 .process li>span,.work .num {flex:none;white-space:nowrap}
 
-/* Мгновенный Hero с собранной кухней и плавной сменой ракурсов при скролле */
+/* Шапка с лёгким затемнённым фоном и размытием для чёткости мелкого текста */
+header:not(.light) {
+  background: rgba(15, 18, 15, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+header.light {
+  background: rgba(234, 228, 217, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+@media (max-width: 1040px) {
+  header .bar {
+    background-color: transparent;
+  }
+  header:not(.light) nav#navigation {
+    background: rgba(15, 18, 15, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Мгновенный Hero с собранной кухней, мягким затемнением и высоким контрастом текста */
+.room {
+  filter: none;
+}
+.room::after {
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 52%, rgba(12, 15, 12, 0.44) 0%, rgba(12, 15, 12, 0.22) 62%, rgba(12, 15, 12, 0.38) 100%),
+    linear-gradient(180deg, rgba(12, 15, 12, 0.42) 0%, rgba(12, 15, 12, 0.14) 38%, rgba(12, 15, 12, 0.46) 100%);
+}
 .hero-poster {
   position: absolute;
   inset: 0;
@@ -164,6 +196,26 @@ html:has(#viewer[open]) {overflow:hidden}
   object-fit: cover;
   object-position: center;
   display: block;
+  filter: brightness(0.85) contrast(1.06);
+}
+.copy {
+  z-index: 3;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+.copy h1,
+.copy p,
+.copy small {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+.copy h1 {
+  color: #ffffff;
+}
+.copy p {
+  color: rgba(246, 241, 232, 0.96);
+}
+.scrollHint {
+  z-index: 3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
 .pinned[data-stage="4"] .first-action {
   display: inline-flex;
@@ -182,16 +234,18 @@ html:has(#viewer[open]) {overflow:hidden}
   .room {
     inset: 0 !important;
     height: 100% !important;
-    filter: brightness(0.84);
+    filter: none;
   }
   .room::after {
-    background: linear-gradient(
-      180deg,
-      rgba(16, 22, 16, 0.56) 0%,
-      rgba(16, 22, 16, 0.16) 36%,
-      rgba(16, 22, 16, 0.78) 76%,
-      rgba(16, 22, 16, 0.92) 100%
-    ) !important;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 65%, rgba(12, 15, 12, 0.42) 0%, transparent 72%),
+      linear-gradient(
+        180deg,
+        rgba(15, 18, 15, 0.56) 0%,
+        rgba(15, 18, 15, 0.24) 38%,
+        rgba(15, 18, 15, 0.78) 76%,
+        rgba(15, 18, 15, 0.92) 100%
+      ) !important;
   }
   .copy,
   .pinned[data-stage="0"] .copy,
@@ -516,8 +570,22 @@ html:has(#calc-modal[open]) {
   font-size: 13px;
   color: rgba(241, 233, 220, 0.82);
 }
+.quiz-group-compact {
+  margin-top: 0;
+}
+.quiz-messengers .quiz-choice {
+  min-height: 44px;
+  padding: 8px 10px;
+}
+.quiz-auto-note {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #465347;
+}
 @media (max-width: 420px) {
-  .quiz-pills {
+  .quiz-pills:not(.quiz-messengers) {
     grid-template-columns: 1fr;
   }
 }

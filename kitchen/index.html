@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ателье кухонь</title><link rel="preload" as="image" href="interior/kitchen-mobile.webp" media="(max-width:768px)" fetchpriority="high"><link rel="preload" as="image" href="interior/kitchen.webp" media="(min-width:769px)" fetchpriority="high"><style>html.brand-hydrating [data-brand],html.brand-hydrating #aboutTitle{visibility:hidden}</style><script>(function(){try{var p=new URLSearchParams(location.search),r=p.get('brand');if(r){var b=decodeURIComponent(r.replace(/\+/g,' ')).trim().slice(0,60);if(b){window.__DYNAMIC_BRAND__=b;document.title=b+' — Кухни на заказ';document.documentElement.classList.add('brand-hydrating');}}}catch(e){}})();</script><link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="atelier.css?v=6"></head><body>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ателье кухонь</title><link rel="preload" as="image" href="interior/kitchen-mobile.webp" media="(max-width:768px)" fetchpriority="high"><link rel="preload" as="image" href="interior/kitchen.webp" media="(min-width:769px)" fetchpriority="high"><style>html.brand-hydrating [data-brand],html.brand-hydrating #aboutTitle{visibility:hidden}</style><script>(function(){try{var p=new URLSearchParams(location.search),r=p.get('brand');if(r){var b=decodeURIComponent(r.replace(/\+/g,' ')).trim().slice(0,60);if(b){window.__DYNAMIC_BRAND__=b;document.title=b+' — Кухни на заказ';document.documentElement.classList.add('brand-hydrating');}}}catch(e){}})();</script><link rel="stylesheet" href="style.css?v=7"><link rel="stylesheet" href="atelier.css?v=7"></head><body>
 <header><div class="wrap bar"><a class="brand" href="#assembly"><strong data-brand>Ателье кухонь</strong><small>Кухни на заказ</small></a><nav id="navigation" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#materials">Материалы</a><a href="#steps">Как мы работаем</a><a href="#studio">О студии</a><a href="#contact">Контакты</a></nav><button type="button" class="button outline" data-open-calc data-fill="Рассчитать стоимость">Рассчитать стоимость</button><button id="menu" aria-expanded="false" aria-controls="navigation">Меню</button></div></header><main><section id="assembly" aria-label="Кухня по вашим размерам"><div class="pinned"><div class="room"><picture class="hero-poster" id="heroCamera"><source media="(max-width:768px)" srcset="interior/kitchen-mobile.webp" type="image/webp"><img src="interior/kitchen.webp" width="1440" height="810" alt="Кухня с дубовым островом и каменной столешницей" fetchpriority="high" decoding="sync"></picture></div><div class="copy"><small id="label"></small><h1 id="phase">Кухня по вашим размерам</h1><p id="detail"></p><button type="button" class="button first-action flow" data-open-calc><span class="flow-label">Рассчитать стоимость</span></button></div><a class="scrollHint" href="#assembly">Прокрутите ↓</a></div></section>
 <div id="study"><section id="projects" class="portfolio"><div class="folio"><h2>Кухни в разных стилях</h2><div class="works"></div></div></section><section class="samples" id="materials"><div class="folio"><h2>Материалы и наполнение</h2><div class="swatches"></div><figure class="storage">
 <div class="drawer-photo"><img src="images/drawers.webp" loading="lazy" decoding="async" width="1440" height="960" alt="Три открытых дубовых ящика с приборами, тарелками и кастрюлями">
@@ -70,6 +70,14 @@
 <span class="quiz-estimate-meta" id="quiz-estimate-meta">Угловая • до 3 м • Современный</span>
 </div>
 <form id="calc-form" class="calc-form" novalidate>
+<div class="quiz-group quiz-group-compact">
+<span class="quiz-group-title">Куда отправить расчёт и каталог</span>
+<div class="quiz-pills quiz-messengers" role="group" aria-label="Мессенджер для получения расчёта">
+<button type="button" class="quiz-choice is-selected" data-q-messenger="MAX" aria-pressed="true">MAX</button>
+<button type="button" class="quiz-choice" data-q-messenger="WhatsApp" aria-pressed="false">WhatsApp</button>
+<button type="button" class="quiz-choice" data-q-messenger="Telegram" aria-pressed="false">Telegram</button>
+</div>
+</div>
 <label class="calc-field"><span>Имя</span><input type="text" name="name" id="calc-name" required autocomplete="name" placeholder="Как к вам обращаться"></label>
 <label class="calc-field"><span>Телефон</span><input type="tel" name="phone" id="calc-phone" required autocomplete="tel" placeholder="+7 (999) 000-00-00"></label>
 <p class="calc-error" id="calc-error" hidden>Пожалуйста, укажите имя и номер телефона.</p>
@@ -77,6 +85,7 @@
 <button type="button" class="quiz-back" id="quiz-back-3">← Назад</button>
 <button type="submit" class="button calc-submit">Получить точный расчёт</button>
 </div>
+<p class="quiz-auto-note">Расчёт и каталог придут автоматически через 10 секунд</p>
 </form>
 </div>
 </div>
@@ -90,7 +99,7 @@
 </div>
 </div>
 </dialog>
-<script src="client.js?v=6"></script><script src="app.js?v=6"></script>
+<script src="client.js?v=7"></script><script src="app.js?v=7"></script>
 <script>
 (function () {
   function applyBrandFromQuery() {

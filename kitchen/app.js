@@ -117,7 +117,8 @@ function draw(){
  get('phase').textContent=c.phases[i][1];
  get('detail').textContent=isMobile ? 'Проектируем и изготавливаем кухни на заказ под точные размеры вашей комнаты.' : c.phases[i][2];
  get('label').textContent=labels[i];
- get('quote').hidden=isMobile || i!==4;
+ const quoteBtn = get('quote');
+ if (quoteBtn) quoteBtn.hidden = isMobile || i !== 4;
  const fade=i ? Math.min(1,(p-stages[i])/.024):1;
  const away=i<4?Math.min(1,(stages[i+1]-p)/.024):1;
  document.querySelector('.copy').style.opacity=isMobile ? 1 : Math.min(fade,away);

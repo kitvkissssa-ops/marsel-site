@@ -1,5 +1,5 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ателье кухонь</title><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="atelier.css?v=3"></head><body>
-<header><div class="wrap bar"><a class="brand" href="#assembly"><strong data-brand>Ателье кухонь</strong><small>Кухни на заказ</small></a><nav id="navigation" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#materials">Материалы</a><a href="#steps">Как мы работаем</a><a href="#studio">О студии</a><a href="#contact">Контакты</a></nav><button type="button" class="button outline" data-open-calc data-fill="Рассчитать стоимость">Рассчитать стоимость</button><button id="menu" aria-expanded="false" aria-controls="navigation">Меню</button></div></header><main><section id="assembly" aria-label="Сборка кухни"><div class="pinned"><div class="room"><svg id="interior" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-label="Кухня с дубовым островом и каменной столешницей" role="img"><defs></defs><image href="interior/room.webp" width="1672" height="941" preserveAspectRatio="none"/></svg></div><div class="copy"><small id="label"></small><h1 id="phase">Кухня по вашим размерам</h1><p id="detail"></p><button type="button" class="button first-action flow" data-open-calc><span class="flow-label">Рассчитать стоимость</span></button><button type="button" class="button flow" id="quote" data-open-calc hidden><span class="flow-label">Рассчитать стоимость</span></button></div><a class="scrollHint" href="#assembly">Прокрутите ↓</a></div></section>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ателье кухонь</title><link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="atelier.css?v=4"></head><body>
+<header><div class="wrap bar"><a class="brand" href="#assembly"><strong data-brand>Ателье кухонь</strong><small>Кухни на заказ</small></a><nav id="navigation" aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#materials">Материалы</a><a href="#steps">Как мы работаем</a><a href="#studio">О студии</a><a href="#contact">Контакты</a></nav><button type="button" class="button outline" data-open-calc data-fill="Рассчитать стоимость">Рассчитать стоимость</button><button id="menu" aria-expanded="false" aria-controls="navigation">Меню</button></div></header><main><section id="assembly" aria-label="Сборка кухни"><div class="pinned"><div class="room"><svg id="interior" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-label="Кухня с дубовым островом и каменной столешницей" role="img"><defs></defs><image href="interior/room.webp" width="1672" height="941" preserveAspectRatio="none"/></svg></div><div class="copy"><small id="label"></small><h1 id="phase">Кухня по вашим размерам</h1><p id="detail"></p><button type="button" class="button first-action flow" data-open-calc><span class="flow-label">Рассчитать стоимость</span></button></div><a class="scrollHint" href="#assembly">Прокрутите ↓</a></div></section>
 <div id="study"><section id="projects" class="portfolio"><div class="folio"><h2>Кухни в разных стилях</h2><div class="works"></div></div></section><section class="samples" id="materials"><div class="folio"><h2>Материалы и наполнение</h2><div class="swatches"></div><figure class="storage">
 <div class="drawer-photo"><img src="images/drawers.webp" loading="lazy" width="1500" height="1000" alt="Три открытых дубовых ящика с приборами, тарелками и кастрюлями">
 <button data-drawer="0" aria-label="Лоток для приборов" aria-pressed="true">1</button>
@@ -34,4 +34,39 @@
 </div>
 </div>
 </dialog>
-<script src="client.js?v=3"></script><script src="app.js?v=3"></script></body></html>
+<script src="client.js?v=4"></script><script src="app.js?v=4"></script>
+<script>
+(function () {
+  function applyBrandFromQuery() {
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get('brand');
+    if (!raw) return;
+    var brand = raw;
+    try { brand = decodeURIComponent(raw.replace(/\+/g, ' ')); } catch (e) { brand = raw.replace(/\+/g, ' '); }
+    brand = brand.trim().slice(0, 60);
+    if (!brand) return;
+
+    document.title = document.title.indexOf('Ателье кухонь') !== -1
+      ? document.title.replace(/Ателье кухонь/g, brand)
+      : (brand + ' — Кухни на заказ');
+
+    document.querySelectorAll('[data-brand]').forEach(function (el) {
+      el.textContent = brand;
+    });
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.indexOf('Ателье кухонь') !== -1) {
+        node.nodeValue = node.nodeValue.replace(/Ателье кухонь/g, brand);
+      }
+    }
+  }
+
+  applyBrandFromQuery();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyBrandFromQuery);
+  }
+})();
+</script>
+</body></html>
